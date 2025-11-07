@@ -11,7 +11,7 @@ import SwiftUI
 struct BuyMeAPieApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+           MyListsView()
         }
     }
 }
