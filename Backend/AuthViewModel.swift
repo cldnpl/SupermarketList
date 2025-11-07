@@ -97,5 +97,8 @@ final class AuthViewModel: ObservableObject {
             self.errorMessage = error.localizedDescription // 🔹 se fallisce, mostra l’errore
         }
     }
-
 }
+
+
+
+

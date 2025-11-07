@@ -14,6 +14,7 @@
 		BD2CE2B92EBB9C0C004DC670 /* FirebaseAnalyticsIdentitySupport in Frameworks */ = {isa = PBXBuildFile; productRef = BD2CE2B82EBB9C0C004DC670 /* FirebaseAnalyticsIdentitySupport */; };
 		BD2CE2BE2EBC98ED004DC670 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = BD2CE2BD2EBC98ED004DC670 /* FirebaseAuth */; };
 		BD2CE2C02EBC98F8004DC670 /* FirebaseAuthCombine-Community in Frameworks */ = {isa = PBXBuildFile; productRef = BD2CE2BF2EBC98F8004DC670 /* FirebaseAuthCombine-Community */; };
+		BD49A5022EBE414E0007A284 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = BD49A5012EBE414E0007A284 /* FirebaseFirestore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -77,6 +78,7 @@
 				BD2CE2B92EBB9C0C004DC670 /* FirebaseAnalyticsIdentitySupport in Frameworks */,
 				BD2CE2B12EBB9C0C004DC670 /* FirebaseAI in Frameworks */,
 				BD2CE2B52EBB9C0C004DC670 /* FirebaseAnalytics in Frameworks */,
+				BD49A5022EBE414E0007A284 /* FirebaseFirestore in Frameworks */,
 				BD2CE2C02EBC98F8004DC670 /* FirebaseAuthCombine-Community in Frameworks */,
 				BD2CE2B72EBB9C0C004DC670 /* FirebaseAnalyticsCore in Frameworks */,
 			);
@@ -158,6 +160,7 @@
 				BD2CE2B82EBB9C0C004DC670 /* FirebaseAnalyticsIdentitySupport */,
 				BD2CE2BD2EBC98ED004DC670 /* FirebaseAuth */,
 				BD2CE2BF2EBC98F8004DC670 /* FirebaseAuthCombine-Community */,
+				BD49A5012EBE414E0007A284 /* FirebaseFirestore */,
 			);
 			productName = BuyMeAPie;
 			productReference = BDAB87082EBB4FC200D96868 /* BuyMeAPie.app */;
@@ -713,6 +716,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = BD2CE2AF2EBB91BC004DC670 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = "FirebaseAuthCombine-Community";
+		};
+		BD49A5012EBE414E0007A284 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BD2CE2AF2EBB91BC004DC670 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

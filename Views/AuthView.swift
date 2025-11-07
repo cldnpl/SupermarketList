@@ -3,7 +3,6 @@ import FirebaseAuth
 
 struct AuthView: View {
     @ObservedObject var authVM: AuthViewModel // riceve il ViewModel dall’esterno
-    
     @GestureState private var isPressed = false
     @State private var selectedAuth = "Login" // Login o Register
     @Binding var dismissSheet : Bool
@@ -62,18 +61,21 @@ struct AuthView: View {
             )
             .padding(.horizontal)
             
-            // MARK: - Bottone Save
             Button(action: {
                 if selectedAuth == "Login" {
                     authVM.signIn { success in
                         if success {
-                            // naviga ad un'altra view
+                            DatabaseManager.shared.saveUser(email: authVM.email) { _ in
+                                dismissSheet = false // chiude lo sheet
+                            }
                         }
                     }
                 } else {
                     authVM.register { success in
                         if success {
-                            // naviga ad un'altra view
+                            DatabaseManager.shared.saveUser(email: authVM.email) { _ in
+                                dismissSheet = false
+                            }
                         }
                     }
                 }
@@ -96,6 +98,7 @@ struct AuthView: View {
                         state = true
                     }
             )
+            
         }
         .padding()
     }
@@ -105,5 +108,5 @@ struct AuthView: View {
 
 // MARK: - Preview
 #Preview {
-    AuthView(authVM: AuthViewModel(),dismissSheet: .constant(false) // passa un ViewModel reale per Preview
-)}
+    AuthView(authVM: AuthViewModel(), dismissSheet: .constant(false))
+}
