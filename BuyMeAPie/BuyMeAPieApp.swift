@@ -1,17 +1,18 @@
-//
-//  BuyMeAPieApp.swift
-//  BuyMeAPie
-//
-//  Created by Claudia Napolitano on 05/11/25.
-//
-
 import SwiftUI
+import Firebase
 
 @main
 struct BuyMeAPieApp: App {
+    @StateObject private var authVM = AuthViewModel() // ViewModel globale
+    
+
+    init() {
+        FirebaseApp.configure()
+    }
+
     var body: some Scene {
         WindowGroup {
-           MyListsView()
+            MyListsView(authVM: AuthViewModel())
         }
     }
 }

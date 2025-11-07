@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct MyListsView: View {
+    @ObservedObject var authVM: AuthViewModel  // ← aggiungi questo
     @State private var isPressed = false
     @State private var showPopover = false
     var body: some View {
@@ -34,11 +35,6 @@ struct MyListsView: View {
                     }
                     .padding()
                     .font(.largeTitle)
-                    .popover(isPresented: $showPopover) {
-                        AuthView(authVM: AuthViewModel())
-                    }
-                    
-                    
                     
                     //MARK: -plus button
                     
@@ -54,31 +50,30 @@ struct MyListsView: View {
                 }
                 .padding(.horizontal)
                 
-                Spacer()
             }
-            //MARK: -Benvenuto e clicca +
-            VStack(spacing: 10) {
-                Text("Welcome to Buy Me a Pie!")
-                    .font(.body)
-                    .bold()
-                    .multilineTextAlignment(.center)
-                
-                (Text("Touch the icon \"")
-                 + Text("+").foregroundColor(.blue)
-                 + Text("\" to create your first list"))
+        }
+        //MARK: -Benvenuto e clicca +
+        VStack(spacing: 10) {
+            Text("Welcome to Buy Me a Pie!")
                 .font(.body)
+                .bold()
                 .multilineTextAlignment(.center)
-            }
-            .frame(width: 350, height: 700)
-            .padding(.horizontal)
+            
+            (Text("Touch the icon \"")
+             + Text("+").foregroundColor(.blue)
+             + Text("\" to create your first list"))
+            .font(.body)
+            .multilineTextAlignment(.center)
         }
+        .frame(width: 350, height: 700)
+        .padding(.horizontal)
     }
-        }
-        
-        
-    //MARK: -Preview
-    
-    #Preview {
-        MyListsView()
-    }
-    
+}
+
+
+//MARK: -Preview
+
+#Preview {
+    MyListsView(authVM: AuthViewModel())
+}
+
