@@ -6,6 +6,7 @@ struct AuthView: View {
     
     @GestureState private var isPressed = false
     @State private var selectedAuth = "Login" // Login o Register
+    @Binding var dismissSheet : Bool
     
     var body: some View {
         VStack(spacing: 20) {
@@ -25,6 +26,7 @@ struct AuthView: View {
             TextField("Email", text: $authVM.email)
                 .textFieldStyle(.roundedBorder)
                 .autocapitalization(.none)
+                .disableAutocorrection(true)
                 .keyboardType(.emailAddress)
                 .frame(width: 350, height: 25)
             
@@ -37,7 +39,7 @@ struct AuthView: View {
                 Button(action: { selectedAuth = "Login" }) {
                     Text("Login")
                         .foregroundColor(selectedAuth == "Login" ? .white : .blue)
-                        .frame(maxWidth: .infinity)
+                        .frame(width: 120, height: 20)
                         .padding()
                         .background(selectedAuth == "Login" ? Color.blue : Color.clear)
                         .cornerRadius(8)
@@ -76,7 +78,7 @@ struct AuthView: View {
                     }
                 }
             }) {
-                Text("Save")
+                Text("Done")
                     .frame(width: 200, height: 50)
                     .foregroundColor(isPressed ? .white : .blue)
                     .background(
@@ -99,7 +101,9 @@ struct AuthView: View {
     }
 }
 
+
+
 // MARK: - Preview
 #Preview {
-    AuthView(authVM: AuthViewModel()) // passa un ViewModel reale per Preview
-}
+    AuthView(authVM: AuthViewModel(),dismissSheet: .constant(false) // passa un ViewModel reale per Preview
+)}

@@ -4,9 +4,10 @@
 //
 //  Created by Claudia Napolitano on 06/11/25.
 //
-
+import SwiftUI
 import Foundation
 import FirebaseAuth
+import FirebaseFirestore
 import Combine
 
 final class AuthViewModel: ObservableObject {

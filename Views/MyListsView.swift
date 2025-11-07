@@ -11,6 +11,8 @@ struct MyListsView: View {
     @ObservedObject var authVM: AuthViewModel  // ← aggiungi questo
     @State private var isPressed = false
     @State private var showPopover = false
+    @Binding var dismissSheet : Bool
+    
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 20) {
@@ -25,7 +27,7 @@ struct MyListsView: View {
                     
                     Spacer() // spinge il bottone a destra
                     
-                    //MARK: - popover
+                    //MARK: - sheet
                     Button(action: {
                         isPressed = true
                         showPopover = true
@@ -35,6 +37,13 @@ struct MyListsView: View {
                     }
                     .padding()
                     .font(.largeTitle)
+                    .sheet(isPresented: $showPopover) {
+                        ZStack{
+                            Color.primary.opacity(0.015)
+                            AuthView(authVM: authVM, dismissSheet: $showPopover)
+                                .frame(maxWidth: 400)
+                        }
+                    }
                     
                     //MARK: -plus button
                     
@@ -49,24 +58,25 @@ struct MyListsView: View {
                     }
                 }
                 .padding(.horizontal)
-                
+                .padding(.top)
+              
+                //MARK: -Benvenuto e clicca +
+                VStack(spacing: 10) {
+                    Text("Welcome to Buy Me a Pie!")
+                        .font(.body)
+                        .bold()
+                        .multilineTextAlignment(.center)
+                    
+                    (Text("Touch the icon \"")
+                     + Text("+").foregroundColor(.blue)
+                     + Text("\" to create your first list"))
+                    .font(.body)
+                    .multilineTextAlignment(.center)
+                }
+                .frame(width: 350, height: 700)
+                .padding(.horizontal)
             }
         }
-        //MARK: -Benvenuto e clicca +
-        VStack(spacing: 10) {
-            Text("Welcome to Buy Me a Pie!")
-                .font(.body)
-                .bold()
-                .multilineTextAlignment(.center)
-            
-            (Text("Touch the icon \"")
-             + Text("+").foregroundColor(.blue)
-             + Text("\" to create your first list"))
-            .font(.body)
-            .multilineTextAlignment(.center)
-        }
-        .frame(width: 350, height: 700)
-        .padding(.horizontal)
     }
 }
 
@@ -74,6 +84,5 @@ struct MyListsView: View {
 //MARK: -Preview
 
 #Preview {
-    MyListsView(authVM: AuthViewModel())
+    MyListsView(authVM: AuthViewModel(), dismissSheet: .constant(false))
 }
-

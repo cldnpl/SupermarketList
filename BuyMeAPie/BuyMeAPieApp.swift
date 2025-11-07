@@ -4,6 +4,7 @@ import Firebase
 @main
 struct BuyMeAPieApp: App {
     @StateObject private var authVM = AuthViewModel() // ViewModel globale
+    @State private var showPopover = false
     
 
     init() {
@@ -12,7 +13,7 @@ struct BuyMeAPieApp: App {
 
     var body: some Scene {
         WindowGroup {
-            MyListsView(authVM: AuthViewModel())
+            MyListsView(authVM: authVM, dismissSheet: $showPopover)
         }
     }
 }
