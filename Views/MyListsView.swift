@@ -27,27 +27,34 @@ struct MyListsView: View {
                     
                     Spacer() // spinge il bottone a destra
                     
-                    //MARK: - sheet
+                    // MARK: - sheet
                     Button(action: {
                         isPressed = true
                         showPopover = true
-                    }
-                    ) {
-                        Image(systemName: authVM.user == nil ? "person.2" : "person.crop.circle.fill").foregroundColor(authVM.user == nil ? .blue : .blue)
+                    }) {
+                        Image(systemName: authVM.user == nil ? "person.2" : "person.crop.circle.fill")
+                            .foregroundColor(.blue)
                     }
                     .padding()
                     .font(.largeTitle)
                     .sheet(isPresented: $showPopover) {
-                        ZStack{
+                        ZStack {
                             Rectangle()
                                 .frame(width: 650, height: 400)
                                 .foregroundStyle(Color.primary.opacity(0.025))
                                 .cornerRadius(20)
-                            AuthView(authVM: authVM, dismissSheet: $showPopover)
-                                .frame(maxWidth: 400)
+                            
+                            // mostra la view giusta a seconda dello stato
+                            if authVM.user == nil {
+                                AuthView(authVM: authVM, dismissSheet: $showPopover)
+                                    .frame(maxWidth: 400)
+                            } else {
+                                LoggedInView(authVM: authVM)
+                                    .frame(maxWidth: 400)
+                            }
                         }
                     }
-                    
+
                     //MARK: -plus button
                     
                     NavigationLink(destination: CreateListView()) {

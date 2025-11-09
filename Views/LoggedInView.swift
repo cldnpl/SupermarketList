@@ -26,7 +26,7 @@ struct LoggedInView: View {
                     // mostra l'email dell'utente loggato
                     if let email = authVM.user {
                         Text(email)
-                            .font(.body)
+                            .font(.title.bold())
                             .foregroundColor(.primary)
                     } else {
                         Text("Unknown user")
