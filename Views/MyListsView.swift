@@ -33,13 +33,16 @@ struct MyListsView: View {
                         showPopover = true
                     }
                     ) {
-                        Image(systemName: "person.2")
+                        Image(systemName: authVM.user == nil ? "person.2" : "person.crop.circle.fill").foregroundColor(authVM.user == nil ? .blue : .blue)
                     }
                     .padding()
                     .font(.largeTitle)
                     .sheet(isPresented: $showPopover) {
                         ZStack{
-                            Color.primary.opacity(0.015)
+                            Rectangle()
+                                .frame(width: 650, height: 400)
+                                .foregroundStyle(Color.primary.opacity(0.025))
+                                .cornerRadius(20)
                             AuthView(authVM: authVM, dismissSheet: $showPopover)
                                 .frame(maxWidth: 400)
                         }

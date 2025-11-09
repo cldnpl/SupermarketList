@@ -65,9 +65,7 @@ struct AuthView: View {
                 if selectedAuth == "Login" {
                     authVM.signIn { success in
                         if success {
-                            DatabaseManager.shared.saveUser(email: authVM.email) { _ in
-                                dismissSheet = false // chiude lo sheet
-                            }
+                            dismissSheet = false
                         }
                     }
                 } else {
@@ -97,12 +95,13 @@ struct AuthView: View {
                     .updating($isPressed) { _, state, _ in
                         state = true
                     }
+                
             )
-            
+            .padding()
+                    }
         }
-        .padding()
     }
-}
+
 
 
 
