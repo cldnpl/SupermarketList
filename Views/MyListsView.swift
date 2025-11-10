@@ -12,6 +12,10 @@ struct MyListsView: View {
     @State private var isPressed = false
     @State private var showPopover = false
     @Binding var dismissSheet : Bool
+    @State private var shoppingLists: [ShoppingList] = []
+    @State private var showMyListView: Bool = false
+
+
     
     var body: some View {
         NavigationStack {
@@ -51,7 +55,7 @@ struct MyListsView: View {
 
                     //MARK: -plus button
                     
-                    NavigationLink(destination: CreateListView()) {
+                    NavigationLink(destination: CreateListView(shoppingLists: $shoppingLists, showMyListView: $showMyListView, authVM: authVM)) {
                         Text("+")
                             .padding(.horizontal, -5)
                             .foregroundColor(.white)
