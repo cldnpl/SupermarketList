@@ -38,7 +38,7 @@ struct AuthView: View {
                 Button(action: { selectedAuth = "Login" }) {
                     Text("Login")
                         .foregroundColor(selectedAuth == "Login" ? .white : .blue)
-                        .frame(width: 120, height: 20)
+                        .frame(width: 135, height: 20)
                         .padding()
                         .background(selectedAuth == "Login" ? Color.blue : Color.clear)
                         .cornerRadius(8)

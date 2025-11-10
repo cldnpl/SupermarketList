@@ -38,11 +38,6 @@ struct MyListsView: View {
                     .padding()
                     .font(.largeTitle)
                     .sheet(isPresented: $showPopover) {
-                        ZStack {
-                            Rectangle()
-                                .frame(width: 650, height: 400)
-                                .foregroundStyle(Color.primary.opacity(0.025))
-                                .cornerRadius(20)
                             
                             // mostra la view giusta a seconda dello stato
                             if authVM.user == nil {
@@ -52,7 +47,6 @@ struct MyListsView: View {
                                 LoggedInView(authVM: authVM)
                                     .frame(maxWidth: 400)
                             }
-                        }
                     }
 
                     //MARK: -plus button

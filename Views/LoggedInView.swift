@@ -12,7 +12,7 @@ struct LoggedInView: View {
     var body: some View {
         ZStack{
             Rectangle()
-                .frame(width: 350, height: 250)
+                .frame(width: 350, height: 200)
                 .foregroundStyle(Color.primary.opacity(0.025))
                 .cornerRadius(20)
             
@@ -26,11 +26,11 @@ struct LoggedInView: View {
                     // mostra l'email dell'utente loggato
                     if let email = authVM.user {
                         Text(email)
-                            .font(.title.bold())
+                            .font(.headline.bold())
                             .foregroundColor(.primary)
                     } else {
                         Text("Unknown user")
-                            .font(.title.bold())
+                            .font(.headline.bold())
                             .foregroundColor(.primary)
                         
                     }
