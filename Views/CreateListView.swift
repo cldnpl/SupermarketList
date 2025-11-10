@@ -14,39 +14,27 @@ struct CreateListView: View {
     @Binding var showMyListView: Bool                // binding per dismiss dello sheet
     @ObservedObject var authVM: AuthViewModel       // view model globale
     
+    //stato interno della view
     @State private var newIngredient: String = ""
     @State private var items: [ShoppingItem] = []
+    @State private var listName: String = "Create New List"
+
     
     
     var body: some View {
         NavigationStack{
             VStack {
                 HStack{
-                    Text("Create New List")
-                        .font(Font.largeTitle.bold())
-                        .padding(.top, 20)
-                        .padding(.leading, 10)
+                    TextField("", text: $listName)
+                        .font(.largeTitle.bold())
+                        .foregroundColor(.primary)
+                        .multilineTextAlignment(.leading)
+                        .padding(.horizontal)
+
                     
                     Spacer()
                     
-                    //MARK: -Bottone di conferma
-                    
-                    Button(action: {
-                        let newList = ShoppingList(name: "Nuova Lista", items: items)
-                        
-                        //modo per aggiungerlo a My Lists
-                        shoppingLists.append(newList)
-                        
-                        //chiusura sheet
-                        showMyListView = false
-                    }) {
-                        Image(systemName: "checkmark.circle")
-                            .font(.title)
-                            .foregroundColor(.blue)
-                            .padding()
-                            .padding(.top, 20)
-                            .padding(.leading, 20)
-                    }
+                
                 }
                 
                 //MARK: -Textfield
@@ -60,18 +48,28 @@ struct CreateListView: View {
                     }
                     .padding()
                 
+                // MARK: - Lista degli ingredienti
+                
                 List {
                     ForEach(items) { item in
                         HStack {
                             Text(item.name)
                             Spacer()
-                            Image(systemName: item.isChecked ? "checkmark.circle.fill" : "cicle")
-                            
+                            Image(systemName: item.isChecked ? "checkmark.circle.fill" : "circle")
                         }
                     }
+                    .onDelete { indexSet in
+                        //permette di cancellare un ingrediente con swipe
+                        items.remove(atOffsets: indexSet)}
                 }
             }
-            
+        }
+        .onDisappear {
+            //onDisappear viene chiamato quando questa view sparisce (tipo quando premo il back button)
+            if !items.isEmpty {
+                let newList = ShoppingList(name: listName, items: items)
+                shoppingLists.append(newList) //aggiunge la nuova lista alla lista globale
+            }
         }
     }
 }

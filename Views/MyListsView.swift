@@ -1,21 +1,12 @@
-//
-//  SwiftUIView.swift
-//  BuyMeAPie
-//
-//  Created by Claudia Napolitano on 05/11/25.
-//
-
 import SwiftUI
 
 struct MyListsView: View {
-    @ObservedObject var authVM: AuthViewModel  // ← aggiungi questo
+    @ObservedObject var authVM: AuthViewModel
     @State private var isPressed = false
     @State private var showPopover = false
     @Binding var dismissSheet : Bool
-    @State private var shoppingLists: [ShoppingList] = []
+    @State private var shoppingLists: [ShoppingList] = []   // lista globale
     @State private var showMyListView: Bool = false
-
-
     
     var body: some View {
         NavigationStack {
@@ -23,15 +14,13 @@ struct MyListsView: View {
                 
                 // Titolo + Bottone in un HStack
                 HStack {
-                    //MARK: -My List
-                    
                     Text("My Lists")
                         .font(.largeTitle)
                         .bold()
                     
-                    Spacer() // spinge il bottone a destra
+                    Spacer()
                     
-                    // MARK: - sheet
+                    // Profilo
                     Button(action: {
                         isPressed = true
                         showPopover = true
@@ -42,20 +31,20 @@ struct MyListsView: View {
                     .padding()
                     .font(.largeTitle)
                     .sheet(isPresented: $showPopover) {
-                            
-                            // mostra la view giusta a seconda dello stato
-                            if authVM.user == nil {
-                                AuthView(authVM: authVM, dismissSheet: $showPopover)
-                                    .frame(maxWidth: 400)
-                            } else {
-                                LoggedInView(authVM: authVM)
-                                    .frame(maxWidth: 400)
-                            }
+                        if authVM.user == nil {
+                            AuthView(authVM: authVM, dismissSheet: $showPopover)
+                                .frame(maxWidth: 400)
+                        } else {
+                            LoggedInView(authVM: authVM)
+                                .frame(maxWidth: 400)
+                        }
                     }
-
-                    //MARK: -plus button
                     
-                    NavigationLink(destination: CreateListView(shoppingLists: $shoppingLists, showMyListView: $showMyListView, authVM: authVM)) {
+                    // Plus button per creare nuova lista
+                    NavigationLink(destination: CreateListView(
+                        shoppingLists: $shoppingLists,
+                        showMyListView: $showMyListView,
+                        authVM: authVM)) {
                         Text("+")
                             .padding(.horizontal, -5)
                             .foregroundColor(.white)
@@ -67,8 +56,8 @@ struct MyListsView: View {
                 }
                 .padding(.horizontal)
                 .padding(.top)
-              
-                //MARK: -Benvenuto e clicca +
+                
+                // Benvenuto
                 VStack(spacing: 10) {
                     Text("Welcome to Buy Me a Pie!")
                         .font(.body)
@@ -81,16 +70,39 @@ struct MyListsView: View {
                     .font(.body)
                     .multilineTextAlignment(.center)
                 }
-                .frame(width: 350, height: 700)
+                .frame(width: 350, height: 120)
                 .padding(.horizontal)
+                
+                // MARK: - Lista delle card
+                ScrollView {
+                    VStack(spacing: 12) {
+                        ForEach(shoppingLists) { list in
+                            HStack {
+                                Text(list.name)
+                                    .font(.headline)
+                                    .foregroundColor(.white)
+                                
+                                Spacer()
+                                
+                                Image(systemName: "chevron.right")
+                                    .foregroundColor(.white.opacity(0.7))
+                            }
+                            .padding()
+                            .background(Color.blue)
+                            .cornerRadius(12)
+                            .onTapGesture {
+                                // qui puoi aprire la lista per modificarla se vuoi
+                            }
+                        }
+                    }
+                    .padding()
+                }
             }
         }
     }
 }
 
-
-//MARK: -Preview
-
+// MARK: - Preview
 #Preview {
     MyListsView(authVM: AuthViewModel(), dismissSheet: .constant(false))
 }
