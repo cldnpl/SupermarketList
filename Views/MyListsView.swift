@@ -45,63 +45,58 @@ struct MyListsView: View {
                         shoppingLists: $shoppingLists,
                         showMyListView: $showMyListView,
                         authVM: authVM)) {
-                        Text("+")
-                            .padding(.horizontal, -5)
-                            .foregroundColor(.white)
-                            .font(.largeTitle)
-                            .padding(20)
-                            .background(Color.blue.opacity(0.9))
-                            .clipShape(Circle())
-                    }
+                            Text("+")
+                                .padding(.horizontal, -5)
+                                .foregroundColor(.white)
+                                .font(.largeTitle)
+                                .padding(20)
+                                .background(Color.blue.opacity(0.9))
+                                .clipShape(Circle())
+                        }
                 }
                 .padding(.horizontal)
                 .padding(.top)
                 
                 // Benvenuto
-                VStack(spacing: 10) {
-                    Text("Welcome to Buy Me a Pie!")
+                if shoppingLists.isEmpty {
+                    VStack(spacing: 10) {
+                        Text("Welcome to Buy Me a Pie!")
+                            .font(.body)
+                            .bold()
+                            .multilineTextAlignment(.center)
+                        
+                        (Text("Touch the icon \"")
+                         + Text("+").foregroundColor(.blue)
+                         + Text("\" to create your first list"))
                         .font(.body)
-                        .bold()
                         .multilineTextAlignment(.center)
-                    
-                    (Text("Touch the icon \"")
-                     + Text("+").foregroundColor(.blue)
-                     + Text("\" to create your first list"))
-                    .font(.body)
-                    .multilineTextAlignment(.center)
+                    }
+                    .padding(.top, 500)
+                    .frame(width: 350, height: 120)
+                    .padding(.horizontal)
                 }
-                .frame(width: 350, height: 120)
-                .padding(.horizontal)
                 
                 // MARK: - Lista delle card
-                ScrollView {
-                    VStack(spacing: 12) {
-                        ForEach(shoppingLists) { list in
+                List {
+                    ForEach(shoppingLists) { list in
+                        NavigationLink(destination: ListDetailView(shoppingList: list)) {
                             HStack {
                                 Text(list.name)
                                     .font(.headline)
-                                    .foregroundColor(.white)
-                                
+                                    .foregroundColor(.black)
                                 Spacer()
-                                
-                                Image(systemName: "chevron.right")
-                                    .foregroundColor(.white.opacity(0.7))
                             }
-                            .padding()
-                            .background(Color.blue)
-                            .cornerRadius(12)
-                            .onTapGesture {
-                                // qui puoi aprire la lista per modificarla se vuoi
-                            }
+                            .padding(.vertical, 8)
+                        }
                         }
                     }
-                    .padding()
+                    .listStyle(.plain)
+                    
                 }
+                .padding()
             }
         }
     }
-}
-
 // MARK: - Preview
 #Preview {
     MyListsView(authVM: AuthViewModel(), dismissSheet: .constant(false))
