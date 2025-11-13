@@ -28,6 +28,9 @@ struct MyListsView: View {
                     }) {
                         Image(systemName: authVM.user == nil ? "person.2" : "person.crop.circle.fill")
                             .foregroundColor(.blue)
+                            .font(.largeTitle)
+                            
+                         
                     }
                     .padding()
                     .font(.largeTitle)
@@ -93,9 +96,11 @@ struct MyListsView: View {
                             .onDelete(perform: deleteList)
                     }
                         .listStyle(.plain)
+                        .padding()
+                        .shadow(radius: 0.2)
                     
                 }
-                .padding()
+                
             }
         }
     func deleteList(at offsets: IndexSet) {

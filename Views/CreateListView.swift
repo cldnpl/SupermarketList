@@ -17,7 +17,7 @@ struct CreateListView: View {
     //stato interno della view
     @State private var newIngredient: String = ""
     @State private var items: [ShoppingItem] = []
-    @State private var listName: String = "Create New List"
+    @State private var listName: String = "New List"
 
     
     
