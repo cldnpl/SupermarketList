@@ -34,3 +34,20 @@ extension DatabaseManager {
 }
 
 
+//MARK: -Eliminate list
+
+// Funzione che esegue l'eliminazione effettiva su Firestore
+    func deleteShoppingList(userId: String, list: ShoppingList) {
+        let db = Firestore.firestore()
+        
+        db.collection("users").document(userId)
+          .collection("shoppingLists").document(list.id.uuidString)
+          .delete { error in
+              if let error = error {
+                  print("DBManager Error: Errore durante l'eliminazione: \(error.localizedDescription)")
+              } else {
+                  print("DBManager Success: Lista '\(list.name)' eliminata.")
+              }
+          }
+    }
+

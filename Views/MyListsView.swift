@@ -7,6 +7,7 @@ struct MyListsView: View {
     @Binding var dismissSheet : Bool
     @State private var shoppingLists: [ShoppingList] = []   // lista globale
     @State private var showMyListView: Bool = false
+   
     
     var body: some View {
         NavigationStack {
@@ -83,20 +84,24 @@ struct MyListsView: View {
                             HStack {
                                 Text(list.name)
                                     .font(.headline)
-                                    .foregroundColor(.black)
+                                    .foregroundColor(.primary)
                                 Spacer()
                             }
                             .padding(.vertical, 8)
                         }
-                        }
                     }
-                    .listStyle(.plain)
+                            .onDelete(perform: deleteList)
+                    }
+                        .listStyle(.plain)
                     
                 }
                 .padding()
             }
         }
+    func deleteList(at offsets: IndexSet) {
+        shoppingLists.remove(atOffsets: offsets)
     }
+}
 // MARK: - Preview
 #Preview {
     MyListsView(authVM: AuthViewModel(), dismissSheet: .constant(false))

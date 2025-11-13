@@ -89,6 +89,7 @@ final class AuthViewModel: ObservableObject {
         }
     }
     // MARK: - Logout
+    
     func signOut() {
         do {
             try Auth.auth().signOut()  // 🔹 tenta di disconnettere l’utente da Firebase
