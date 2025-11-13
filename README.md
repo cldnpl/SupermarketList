@@ -14,7 +14,7 @@ I also found out how to implement the dark mode (which I find the prettiest), a 
 
 
 
-**TECHNOLOGIES AND ARCHITECTURE 
+**TECHNOLOGIES AND ARCHITECTURE** 
 
 - SwiftUI/Swift
 - Firebase
@@ -24,7 +24,7 @@ I also found out how to implement the dark mode (which I find the prettiest), a 
 
 **UI Framework**: SwiftUI
 
-**Backend**: Firebase (used for Authentication for user management and Firestore as the NoSQL database for list persistence).
+**Backend**: Firebase (Auth, Firestore).
 
 **Dependencies**: Firebase SDK (Firestore, Auth).
 
