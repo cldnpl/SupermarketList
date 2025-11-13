@@ -14,7 +14,7 @@ I also found out how to implement the dark mode (which I find the prettiest), a 
 
 
 
-**TECHNOLOGIES AND ARCHITECTURE 
+**TECHNOLOGIES AND ARCHITECTURE** 
 
 - SwiftUI/Swift
 - Firebase
